@@ -154,6 +154,7 @@
     <ClInclude Include="Include\CrimsonDesert\Helpers\VTableDumper.h" />
     <ClInclude Include="Include\CrimsonDesert\Include.h" />
     <ClInclude Include="Include\CrimsonDesert\Structures\BaseManager.h" />
+    <ClInclude Include="Include\CrimsonDesert\Structures\ClientActorManager.h" />
     <ClInclude Include="Include\CrimsonDesert\Structures\CPosition.h" />
     <ClInclude Include="Include\CrimsonDesert\Structures\DebugHelper.h" />
     <ClInclude Include="Include\CrimsonDesert\Structures\GlobalContext.h" />
@@ -168,6 +169,7 @@
   <ItemGroup>
     <ClCompile Include="Source\CrimsonDesert\Include.cpp" />
     <ClCompile Include="Source\CrimsonDesert\Structures\BaseManager.cpp" />
+    <ClCompile Include="Source\CrimsonDesert\Structures\ClientActorManager.cpp" />
     <ClCompile Include="Source\CrimsonDesert\Structures\CPosition.cpp" />
     <ClCompile Include="Source\CrimsonDesert\Structures\DebugHelper.cpp" />
     <ClCompile Include="Source\CrimsonDesert\Structures\GlobalContext.cpp" />

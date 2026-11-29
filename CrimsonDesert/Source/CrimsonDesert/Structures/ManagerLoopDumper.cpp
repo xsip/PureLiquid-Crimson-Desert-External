@@ -157,6 +157,7 @@ namespace CrimsonDesert {
             uintptr_t pOffset,
             uintptr_t functionLocation)
             {
+                printf("0x%p %s_Get_Entry_\n", functionLocation, className.c_str());
                 mgrFnNameListFile
                     << "0x" << std::hex << std::uppercase << functionLocation << " "
                     << className << "_GetEntry_"

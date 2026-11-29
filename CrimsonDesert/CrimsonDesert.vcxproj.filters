@@ -54,6 +54,9 @@
     <ClInclude Include="Include\CrimsonDesert\Structures\BaseManager.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="Include\CrimsonDesert\Structures\ClientActorManager.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Source\CrimsonDesert\Include.cpp">
@@ -87,6 +90,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Source\CrimsonDesert\Structures\BaseManager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\CrimsonDesert\Structures\ClientActorManager.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
