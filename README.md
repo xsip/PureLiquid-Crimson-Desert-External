@@ -1,6 +1,8 @@
 # Pure Liquid Crimson Desert External Reverse engineering
 
 # IDA Analysis
+
+## Import table reconstruction in IDA
 When you analyse the `CrimsonDesert.exe` in IDA you will get a message that IAT
 couldnt be constructed.  
 To Fix this open up the exe in IDA but don't analyse it yet but rebase it to 0x0.  
@@ -11,10 +13,22 @@ After that run the `ImportsDumper` project from this solution and update the lis
 in `import_fixer2.py` from the result of the `ImportsDumper`.  
 This will assign all the imports in the previously imported `.reloc` section as you can see in the screenshot.  
 
+![IDAIMPORTS_FIX](IDAIMPORTS_FIX.png)
+
+## VTable RTTI Reconstruction in IDA  
+
+To reconstruct VTable pointers from RTTI run `RTTIDumper`.  
+This will generate a file called `crimson_desert_rtti_dump.txt`.  (*This script run for like 40 minutes on my i9 11900kf, so please be patient!!*)  
+After that execute `rtti_dump_VTable_Rename` and select the file previously created.  
+After that VTable pointers will be renamed which makes it easier to analyse stuff.  
+
+![IDA_VTABLE_IMPORT](IDA_VTABLE_IMPORT.png)
+
+
 Happy analysing :)
 
 
-![IDAIMPORTS_FIX](IDAIMPORTS_FIX.png)
+
 
 
 
