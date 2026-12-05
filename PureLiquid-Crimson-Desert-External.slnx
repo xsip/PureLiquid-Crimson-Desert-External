@@ -9,6 +9,8 @@
   <Project Path="LiquidHookEx/LiquidHookEx/LiquidHookEx.vcxproj" Id="00b59da1-017f-445c-ac10-87928d2e1d87" />
   <Project Path="ManagerDumper/ManagerDumper.vcxproj" Id="a795041f-8ce6-4382-9fe0-7cd15b0cf3e9" />
   <Project Path="Math/Math.vcxproj" Id="94096955-e595-4626-a42a-48722d7983cd" />
+  <Project Path="MissingSegmentDumper/MissingSegmentDumper.vcxproj" Id="bf7090ed-c4e0-46c6-8e95-c3e740ddfab8" />
   <Project Path="Overlay/Overlay.vcxproj" Id="68dfd4e9-e27c-489f-a6a9-fc7f1519c65f" />
   <Project Path="RenderObjects/RenderObjects.vcxproj" Id="4b16b8ec-88eb-4d78-ad34-d50e6b829571" />
+  <Project Path="RTTIDumper/RTTIDumper.vcxproj" Id="4b6ce865-b358-4084-9df7-743826915c21" />
 </Solution>
