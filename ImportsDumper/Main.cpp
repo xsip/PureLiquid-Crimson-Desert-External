@@ -291,10 +291,11 @@ int main() {
     pProc = LiquidHookEx::proc;
 
     pExeMod = pProc->GetRemoteModule("CrimsonDesert.exe");
+    system("cls");
     printf("pExeMod: 0x%p\n", pExeMod->GetAddr());
 
     PrintImports(pExeMod->GetAddr(), true);
-
+    system("pause");
 
     return 1;
 }

@@ -283,7 +283,7 @@ int main()
 
         pExeMod = pProc->GetRemoteModule("CrimsonDesert.exe");
 
-
+        system("cls");
         auto missingSection = pProc->ReadBytes(startVA,endVA-startVA);
         if (ExportBinary(missingSection, outFileName.c_str())) {
             printf("1. Go to IDA -> Edit -> Segments -> Create Segments\n");
@@ -292,18 +292,21 @@ int main()
             printf("\tEnd Adress: 0x%p\n", endVA);
             printf("\tBase: 0\n");
             printf("\tClass: \"DATA\"\n\n");
+            printf("\t64 Bit Segment: \"CHECKED\"\n\n");
             printf("2. Go to File -> Load File -> Additional Binary file. ( %s ) \n", outFileName.c_str());
             printf("\tOpen \"missing_section.bin\"\n");
-            printf("\t Loading segment (in paragraphs): 0x%p\n", startVA / 16);
-            printf("\t Loading Offset: 0\n");
-            printf("\t File offset in bytes: 0\n");
-            printf("\t Number of bytes: 0x%x\n\n", sectionSize);
-            printf("3. Enjoy :)");
+            printf("\tLoading segment (in paragraphs): 0x%p\n", startVA / 16);
+            printf("\tLoading Offset: 0\n");
+            printf("\tFile offset in bytes: 0\n");
+            printf("\tCreate Segment: FALSE\n");
+            printf("\tCode Segment: FALSE\n");
+            printf("\tNumber of bytes: 0x%x\n\n", sectionSize);
+            printf("3. Enjoy :)\n");
         }
         else {
             printf("Error dumping memory!!\n");
         }
-
+        system("pause");
         return 0;
     }
 
