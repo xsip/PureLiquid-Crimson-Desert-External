@@ -23,6 +23,7 @@ After that execute `rtti_dump_VTable_Rename` and select the file previously crea
 After that VTable pointers will be renamed which makes it easier to analyse stuff.  
 
 ![IDA_VTABLE_IMPORT](IDA_VTABLE_IMPORT.png)
+![IDA_VTABLE_IMPORT_2](IDA_VTABLE_IMPORT_2.png)
 
 
 Happy analysing :)
