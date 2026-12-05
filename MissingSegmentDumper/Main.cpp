@@ -75,10 +75,17 @@ bool ExportBinary(
     return true;
 }
 
+enum SectionToDump {
+    RELOC,
+    IMPDATA
+};
+
+SectionToDump sectionToDump = SectionToDump::RELOC;
+
 int main()
 {
 
-    std::string sectionNameToFind = ".reloc";
+    std::string sectionNameToFind = sectionToDump == SectionToDump::RELOC ? ".reloc" : ".impdata";
     std::string outFileName = sectionNameToFind + ".bin";
 
     SetConsoleTitle("PureLiquid Crimson Desert Missing Segment Dumper");

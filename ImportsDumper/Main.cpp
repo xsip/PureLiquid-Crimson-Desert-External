@@ -1,5 +1,10 @@
 #include <ImportsDumper/Include.h>
 
+#include <algorithm>
+#include <cctype>
+#include <string>
+
+
 namespace Globals {
     LiquidHookEx::Process* pProc = nullptr;
     LiquidHookEx::RemoteModule* pExeMod = nullptr;
@@ -9,6 +14,7 @@ using namespace Globals;
 
 struct ImportEntry
 {
+    uintptr_t address = 0;
     std::string module;
     std::string function;
     WORD ordinal = 0;
@@ -36,13 +42,15 @@ template <typename ThunkType>
 void ReadImportThunks(
     uintptr_t imageBase,
     uintptr_t thunkRva,
+    uintptr_t firstThunkRva,
     uintptr_t moduleNameRva,
     std::vector<ImportEntry>& imports)
 {
     const uintptr_t thunkAddress = imageBase + thunkRva;
-    const uintptr_t moduleAddress = imageBase + moduleNameRva;
+    const uintptr_t iatAddress = imageBase + firstThunkRva;
 
-    const std::string module = ReadRemoteString(moduleAddress);
+    const std::string module = ReadRemoteString(
+        imageBase + moduleNameRva);
 
     for (size_t i = 0; i < 65536; ++i)
     {
@@ -59,6 +67,9 @@ void ReadImportThunks(
         ImportEntry entry;
         entry.module = module;
 
+        // This is the address of the IAT pointer slot.
+        entry.address = iatAddress + i * sizeof(ThunkType);
+
         if (thunk.u1.Ordinal & IMAGE_ORDINAL_FLAG)
         {
             entry.byOrdinal = true;
@@ -67,13 +78,11 @@ void ReadImportThunks(
         }
         else
         {
-            // AddressOfData is an RVA to IMAGE_IMPORT_BY_NAME.
             const uintptr_t importByName =
                 imageBase + thunk.u1.AddressOfData;
 
-            // IMAGE_IMPORT_BY_NAME begins with a 2-byte hint.
-            entry.function =
-                ReadRemoteString(importByName + sizeof(WORD));
+            entry.function = ReadRemoteString(
+                importByName + sizeof(WORD));
         }
 
         imports.push_back(std::move(entry));
@@ -174,7 +183,6 @@ std::vector<ImportEntry> DumpImports(
         if (descriptor.Name == 0)
             break;
 
-        // Some images have no OriginalFirstThunk.
         const DWORD thunkRva =
             descriptor.OriginalFirstThunk
             ? descriptor.OriginalFirstThunk
@@ -188,14 +196,17 @@ std::vector<ImportEntry> DumpImports(
             ReadImportThunks<IMAGE_THUNK_DATA64>(
                 imageBase,
                 thunkRva,
+                descriptor.FirstThunk,
                 descriptor.Name,
                 imports);
+
         }
         else
         {
             ReadImportThunks<IMAGE_THUNK_DATA32>(
                 imageBase,
                 thunkRva,
+                descriptor.FirstThunk,
                 descriptor.Name,
                 imports);
         }
@@ -204,11 +215,56 @@ std::vector<ImportEntry> DumpImports(
     return imports;
 }
 
+void PrintResolvedImports(
+    const std::vector<ImportEntry>& imports,
+    uintptr_t imageBase)
+{
+    for (const auto& entry : imports)
+    {
+        if (entry.byOrdinal)
+            continue;
+
+        std::string module = entry.module;
+
+        const size_t ext = module.find(".dll");
+
+        if (ext != std::string::npos)
+            module.replace(ext, 4, "_DLL");
+
+
+        auto sanitize = [](std::string& str)
+            {
+                for (char& c : str)
+                {
+                    if (c == '-' || c == '?')
+                        c = '_';
+                }
+            };
+
+        sanitize(module);
+
+        std::string function = entry.function;
+        sanitize(function);
+
+        for (char& c : module)
+        {
+            c = static_cast<char>(
+                std::toupper(static_cast<unsigned char>(c)));
+        }
+
+        printf("    0x%llX: \"%s_%s\",\n",
+            static_cast<unsigned long long>(
+                entry.address - imageBase),
+            module.c_str(),
+            function.c_str());
+    }
+}
 
 void PrintImports(uintptr_t moduleBase, bool is64Bit)
 {
     const auto imports = DumpImports(moduleBase, is64Bit);
-
+    PrintResolvedImports(imports, moduleBase);
+    return;
     for (const auto& entry : imports)
     {
         if (entry.byOrdinal)
@@ -225,6 +281,8 @@ void PrintImports(uintptr_t moduleBase, bool is64Bit)
         }
     }
 }
+
+
 
 int main() {
     SetConsoleTitle("PureLiquid Crimson Desert Imports Dumper ");

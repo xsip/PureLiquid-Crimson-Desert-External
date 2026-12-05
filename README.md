@@ -1,4 +1,24 @@
-# Pure Liquid Crimson Desert External
+# Pure Liquid Crimson Desert External Reverse engineering
+
+# IDA Analysis
+When you analyse the `CrimsonDesert.exe` in IDA you will get a message that IAT
+couldnt be constructed.  
+To Fix this open up the exe in IDA but don't analyse it yet but rebase it to 0x0.  
+Startup `Crimson Desert` and launch the Project `MissingSegmentDumper`.  
+Follow the instructions and import the generated `.reloc.bin` according to the log.  
+Run `import_reconstructor_walk.py` in IDA to reconstruct a few found imports from the `impdata` section.  
+After that run the `ImportsDumper` project from this solution and update the list  
+in `import_fixer2.py` from the result of the `ImportsDumper`.  
+This will assign all the imports in the previously imported `.reloc` section as you can see in the screenshot.  
+
+Happy analysing :)
+
+
+![IDAIMPORTS_FIX](IDAIMPORTS_FIX.png)
+
+
+
+
 
 ## Features
 1. No Fall Damage
