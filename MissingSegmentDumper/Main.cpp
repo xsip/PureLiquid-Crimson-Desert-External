@@ -77,6 +77,10 @@ bool ExportBinary(
 
 int main()
 {
+
+    std::string sectionNameToFind = ".reloc";
+    std::string outFileName = sectionNameToFind + ".bin";
+
     SetConsoleTitle("PureLiquid Crimson Desert Missing Segment Dumper");
 
     std::ifstream input(szfilePath, std::ios::binary);
@@ -243,7 +247,7 @@ int main()
                 reinterpret_cast<const char*>(section.Name),
                 IMAGE_SIZEOF_SHORT_NAME));
 
-        if (name != ".reloc")
+        if (name != sectionNameToFind)
             continue;
 
         const uint64_t startRVA =
@@ -273,15 +277,15 @@ int main()
         pExeMod = pProc->GetRemoteModule("CrimsonDesert.exe");
 
 
-        auto missingSection = pProc->ReadBytes(pExeMod->GetAddr(), pExeMod->GetSize());
-        if (ExportBinary(missingSection, "exe_dump.bin")) {
+        auto missingSection = pProc->ReadBytes(startVA,endVA-startVA);
+        if (ExportBinary(missingSection, outFileName.c_str())) {
             printf("1. Go to IDA -> Edit -> Segments -> Create Segments\n");
             printf("\tSegment Name: \".missing\"\n");
             printf("\tStart Adress: 0x%p\n", startVA);
             printf("\tEnd Adress: 0x%p\n", endVA);
             printf("\tBase: 0\n");
             printf("\tClass: \"DATA\"\n\n");
-            printf("2. Go to File -> Load File -> Additional Binary file.\n");
+            printf("2. Go to File -> Load File -> Additional Binary file. ( %s ) \n", outFileName.c_str());
             printf("\tOpen \"missing_section.bin\"\n");
             printf("\t Loading segment (in paragraphs): 0x%p\n", startVA / 16);
             printf("\t Loading Offset: 0\n");

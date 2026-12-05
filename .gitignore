@@ -7,3 +7,4 @@ packages
 *.pdb
 *.exe
 **/hooks.json
+*.bin
